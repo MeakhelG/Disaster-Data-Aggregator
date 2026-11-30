@@ -1,0 +1,99 @@
+services:
+
+  rabbitmq:
+    image: rabbitmq:3.13-management
+    container_name: etl_rabbitmq
+    ports:
+      - "5672:5672"      # AMQP
+      - "15672:15672"    # management UI (guest/guest)
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  postgres:
+    image: postgres:16
+    container_name: etl_postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-etl}
+      POSTGRES_USER: ${POSTGRES_USER:-etl}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-etlpass}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./sql/schema.sql:/docker-entrypoint-initdb.d/00_schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-etl}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  # -------- workers --------
+  extract_worker_1:
+    build: .
+    container_name: etl_extract_1
+    env_file: .env
+    environment:
+      WORKER_NAME: extract-1
+    depends_on:
+      rabbitmq:   { condition: service_healthy }
+      postgres:   { condition: service_healthy }
+    volumes:
+      - ./:/app
+    command: python workers/extract_worker.py
+
+  extract_worker_2:
+    build: .
+    container_name: etl_extract_2
+    env_file: .env
+    environment:
+      WORKER_NAME: extract-2
+    depends_on:
+      rabbitmq:   { condition: service_healthy }
+      postgres:   { condition: service_healthy }
+    volumes:
+      - ./:/app
+    command: python workers/extract_worker.py
+
+  transform_worker:
+    build: .
+    container_name: etl_transform
+    env_file: .env
+    environment:
+      WORKER_NAME: transform-1
+    depends_on:
+      rabbitmq:   { condition: service_healthy }
+      postgres:   { condition: service_healthy }
+    volumes:
+      - ./:/app
+    command: python workers/transform_worker.py
+
+  load_worker:
+    build: .
+    container_name: etl_load
+    env_file: .env
+    environment:
+      WORKER_NAME: load-1
+    depends_on:
+      rabbitmq:   { condition: service_healthy }
+      postgres:   { condition: service_healthy }
+    volumes:
+      - ./:/app
+    command: python workers/load_worker.py
+
+  # -------- client (one-shot / scheduler) --------
+  client:
+    build: .
+    container_name: etl_client
+    env_file: .env
+    depends_on:
+      rabbitmq:   { condition: service_healthy }
+    volumes:
+      - ./:/app
+    profiles: ["cli"]      # tidak auto-start; dipanggil via `docker compose run`
+    command: python client/producer.py --source all
+
+volumes:
+  pgdata:
