@@ -336,7 +336,6 @@ Kalau cuma mau cek CSV + transformer (tidak hit internet):
 ```bash
 python scripts/smoke_offline.py
 ```
-
 ---
 
 ### Ringkasan dua jalur
