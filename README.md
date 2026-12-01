@@ -178,12 +178,12 @@ docker compose exec -T postgres psql -U etl -d etl < sql/schema.sql
 | Field    | Value       |
 | -------- | ----------- |
 | Host     | `localhost` |
-| Port     | `5432`      |
+| Port     | `5433`      |
 | Database | `etl`       |
 | User     | `etl`       |
 | Password | `etlpass`   |
 
-(Port 5432 di-publish di [docker-compose.yml:19](docker-compose.yml#L19).)
+(Port host `5433` dipetakan ke port container `5432` di [docker-compose.yml](docker-compose.yml). `POSTGRES_PORT=5432` tetap digunakan antar-container.)
 
 #### A.4. Trigger pipeline (kirim job)
 
