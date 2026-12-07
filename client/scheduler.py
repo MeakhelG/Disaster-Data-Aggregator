@@ -31,7 +31,6 @@ def main() -> None:
         enqueue_all,
         "interval",
         seconds=SCHEDULE_INTERVAL_SECONDS,
-        next_run_time=None,  # also fire immediately
         id="extract-all",
     )
     # also fire once at startup
