@@ -2,6 +2,15 @@
 
 **Proyek UAS Komputasi Berbasis Jaringan** — Sistem agregator data bencana dari beberapa sumber publik, dibangun dengan arsitektur ETL (Extract–Transform–Load) berbasis *message queue* RabbitMQ dan *worker-based job scheduling*.
 
+## 📄 Dokumen Proyek (Proposal & Laporan)
+
+| Dokumen | Lokasi | Keterangan |
+| --- | --- | --- |
+| **Proposal UAS** | [`proposal/Proposal_UAS_KBJ_Muhammad Ainurrofiq Anwar Buhang(26051905007)_Meakhel Gunawan(26051905019)_Alina Rusyda Hariadi(26051905023).pdf`](proposal/Proposal_UAS_KBJ_Muhammad%20Ainurrofiq%20Anwar%20Buhang%2826051905007%29_Meakhel%20Gunawan%2826051905019%29_Alina%20Rusyda%20Hariadi%2826051905023%29.pdf) | Proposal awal proyek |
+| **Laporan Kemajuan / Akhir** | [`laporan/Laporan_UAS_KBJ_Muhammad Ainurrofiq Anwar Buhang(26051905007)_Meakhel Gunawan(26051905019)_Alina Rusyda Hariadi(26051905023).pdf`](laporan/Laporan_UAS_KBJ_Muhammad%20Ainurrofiq%20Anwar%20Buhang%2826051905007%29_Meakhel%20Gunawan%2826051905019%29_Alina%20Rusyda%20Hariadi%2826051905023%29.pdf) | Format laporan kemajuan dan laporan akhir disamakan (sesuai arahan dosen) |
+
+> Mata kuliah **Komputasi Berbasis Jaringan** — Tim: Muhammad Ainurrofiq Anwar Buhang (26051905007), Meakhel Gunawan (26051905019), Alina Rusyda Hariadi (26051905023).
+
 ---
 
 ## 1. Latar Belakang
@@ -353,7 +362,7 @@ python scripts/smoke_offline.py
 ## 6. Struktur Direktori
 
 ```
-uas/
+Disaster-Data-Aggregator/
 ├── docker-compose.yml           # RabbitMQ + Postgres + workers + client
 ├── Dockerfile                   # image untuk worker & client
 ├── requirements.txt
@@ -377,7 +386,11 @@ uas/
 ├── scripts/
 │   ├── smoke_offline.py         # smoke test minimal (CSV + transformer)
 │   └── simulate_pipeline.py     # SIMULASI end-to-end tanpa Docker (SQLite in-mem)
-└── notebooks/                   # dokumentasi + demo ipynb
+├── notebooks/                   # dokumentasi + demo ipynb
+├── proposal/                    # proposal UAS (PDF)
+│   └── Proposal_UAS_KBJ_Muhammad Ainurrofiq Anwar Buhang(26051905007)_Meakhel Gunawan(26051905019)_Alina Rusyda Hariadi(26051905023).pdf
+└── laporan/                     # laporan kemajuan / akhir (PDF)
+    └── Laporan_UAS_KBJ_Muhammad Ainurrofiq Anwar Buhang(26051905007)_Meakhel Gunawan(26051905019)_Alina Rusyda Hariadi(26051905023).pdf
 ```
 
 ## 7. Pembagian Peran (Tim 3 Orang)
@@ -395,5 +408,5 @@ Kontrak antar-tahap adalah payload `dict` yang dijamin oleh extractor; setiap an
 - **Real-world problem** — agregasi data bencana adalah use-case nyata (BNPB, Palang Merah, dsb).
 - **Multimodality** — JSON + XML + CSV diproses dalam pipeline yang sama.
 - **Clarity** — setiap tahap ETL terpisah di modul/worker berbeda; notebooks mendokumentasikan prinsip kerja.
-- **Report** — lihat `notebooks/01_architecture.ipynb` dan folder `report/` untuk draft PDF.
+- **Report** — lihat `notebooks/01_architecture.ipynb`, folder [`proposal/`](proposal/) untuk proposal, dan folder [`laporan/`](laporan/) untuk laporan kemajuan/akhir (PDF).
 - **Punctuality** — stack runnable dalam satu perintah `docker compose up`.
