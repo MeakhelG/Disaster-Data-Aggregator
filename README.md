@@ -8,6 +8,7 @@
 | --- | --- | --- |
 | **Proposal UAS** | [`proposal/Proposal_UAS_KBJ_Muhammad Ainurrofiq Anwar Buhang(26051905007)_Meakhel Gunawan(26051905019)_Alina Rusyda Hariadi(26051905023).pdf`](proposal/Proposal_UAS_KBJ_Muhammad%20Ainurrofiq%20Anwar%20Buhang%2826051905007%29_Meakhel%20Gunawan%2826051905019%29_Alina%20Rusyda%20Hariadi%2826051905023%29.pdf) | Proposal awal proyek |
 | **Laporan Kemajuan / Akhir** | [`laporan/Laporan_UAS_KBJ_Muhammad Ainurrofiq Anwar Buhang(26051905007)_Meakhel Gunawan(26051905019)_Alina Rusyda Hariadi(26051905023).pdf`](laporan/Laporan_UAS_KBJ_Muhammad%20Ainurrofiq%20Anwar%20Buhang%2826051905007%29_Meakhel%20Gunawan%2826051905019%29_Alina%20Rusyda%20Hariadi%2826051905023%29.pdf) | Format laporan kemajuan dan laporan akhir disamakan (sesuai arahan dosen) |
+| **Formulir Pernyataan Penggunaan Generative AI** | [`laporan/Formulir Pernyataan Penggunaan Generative AI.pdf`](laporan/Formulir%20Pernyataan%20Penggunaan%20Generative%20AI.pdf) | Pernyataan penggunaan AI, dilampirkan bersama laporan |
 
 > Mata kuliah **Komputasi Berbasis Jaringan** — Tim: Muhammad Ainurrofiq Anwar Buhang (26051905007), Meakhel Gunawan (26051905019), Alina Rusyda Hariadi (26051905023).
 
@@ -389,8 +390,9 @@ Disaster-Data-Aggregator/
 ├── notebooks/                   # dokumentasi + demo ipynb
 ├── proposal/                    # proposal UAS (PDF)
 │   └── Proposal_UAS_KBJ_Muhammad Ainurrofiq Anwar Buhang(26051905007)_Meakhel Gunawan(26051905019)_Alina Rusyda Hariadi(26051905023).pdf
-└── laporan/                     # laporan kemajuan / akhir (PDF)
-    └── Laporan_UAS_KBJ_Muhammad Ainurrofiq Anwar Buhang(26051905007)_Meakhel Gunawan(26051905019)_Alina Rusyda Hariadi(26051905023).pdf
+└── laporan/                     # laporan kemajuan / akhir + lampiran (PDF)
+    ├── Laporan_UAS_KBJ_Muhammad Ainurrofiq Anwar Buhang(26051905007)_Meakhel Gunawan(26051905019)_Alina Rusyda Hariadi(26051905023).pdf
+    └── Formulir Pernyataan Penggunaan Generative AI.pdf
 ```
 
 ## 7. Pembagian Peran (Tim 3 Orang)
@@ -403,10 +405,14 @@ Disaster-Data-Aggregator/
 
 Kontrak antar-tahap adalah payload `dict` yang dijamin oleh extractor; setiap anggota dapat bekerja independen di modulnya masing-masing.
 
-## 8. Kriteria Penilaian (self-check)
+## 8. Pernyataan Penggunaan AI
+
+Tim menggunakan alat bantu AI selama pengerjaan proyek ini. Pernyataan resminya tersedia pada dokumen [Formulir Pernyataan Penggunaan Generative AI.pdf](laporan/Formulir%20Pernyataan%20Penggunaan%20Generative%20AI.pdf) di folder [`laporan/`](laporan/), sebagai lampiran dari laporan akhir.
+
+## 9. Kriteria Penilaian (self-check)
 
 - **Real-world problem** — agregasi data bencana adalah use-case nyata (BNPB, Palang Merah, dsb).
 - **Multimodality** — JSON + XML + CSV diproses dalam pipeline yang sama.
 - **Clarity** — setiap tahap ETL terpisah di modul/worker berbeda; notebooks mendokumentasikan prinsip kerja.
-- **Report** — lihat `notebooks/01_architecture.ipynb`, folder [`proposal/`](proposal/) untuk proposal, dan folder [`laporan/`](laporan/) untuk laporan kemajuan/akhir (PDF).
+- **Report** — lihat `notebooks/01_architecture.ipynb`, folder [`proposal/`](proposal/) untuk proposal, dan folder [`laporan/`](laporan/) untuk laporan kemajuan/akhir (PDF) beserta lampiran formulir pernyataan penggunaan Generative AI.
 - **Punctuality** — stack runnable dalam satu perintah `docker compose up`.
